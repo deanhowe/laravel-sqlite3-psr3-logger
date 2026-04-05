@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="17" assertions="38" errors="0" failures="0" skipped="0" time="0.387815">
+    <testsuite name="Tests\LogMessageApiTest" file="tests/LogMessageApiTest.php" tests="6" assertions="23" errors="0" failures="0" skipped="0" time="0.238289">
+      <testcase name="it filters log messages by level" file="tests/LogMessageApiTest.php::it filters log messages by level" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="3" time="0.167117"/>
+      <testcase name="it paginates log messages with custom per_page" file="tests/LogMessageApiTest.php::it paginates log messages with custom per_page" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="5" time="0.016977"/>
+      <testcase name="it orders log messages by specified field" file="tests/LogMessageApiTest.php::it orders log messages by specified field" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="3" time="0.013641"/>
+      <testcase name="it returns a specific log message" file="tests/LogMessageApiTest.php::it returns a specific log message" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="2" time="0.013265"/>
+      <testcase name="it returns a paginated list of log messages" file="tests/LogMessageApiTest.php::it returns a paginated list of log messages" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="7" time="0.013779"/>
+      <testcase name="it searches log messages by content" file="tests/LogMessageApiTest.php::it searches log messages by content" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="3" time="0.013509"/>
+    </testsuite>
+    <testsuite name="Tests\SimpleLogTest" file="tests/SimpleLogTest.php" tests="1" assertions="4" errors="0" failures="0" skipped="0" time="0.016659">
+      <testcase name="it can log a simple message with a custom channel" file="tests/SimpleLogTest.php::it can log a simple message with a custom channel" class="Tests\SimpleLogTest" classname="Tests.SimpleLogTest" assertions="4" time="0.016659"/>
+    </testsuite>
+    <testsuite name="Tests\DatabaseLoggingTest" file="tests/DatabaseLoggingTest.php" tests="10" assertions="11" errors="0" failures="0" skipped="0" time="0.132866">
+      <testcase name="it uses the custom connection if it is set" file="tests/DatabaseLoggingTest.php::it uses the custom connection if it is set" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.012679"/>
+      <testcase name="it correctly logs exceptions" file="tests/DatabaseLoggingTest.php::it correctly logs exceptions" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.016902"/>
+      <testcase name="it stores the logs context" file="tests/DatabaseLoggingTest.php::it stores the logs context" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.012430"/>
+      <testcase name="it uses the default connection if no custom connection is set" file="tests/DatabaseLoggingTest.php::it uses the default connection if no custom connection is set" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.011500"/>
+      <testcase name="it prunes old logs" file="tests/DatabaseLoggingTest.php::it prunes old logs" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.016256"/>
+      <testcase name="it doesnt prune new logs" file="tests/DatabaseLoggingTest.php::it doesnt prune new logs" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.013611"/>
+      <testcase name="it stores messages more severe than the minimum level" file="tests/DatabaseLoggingTest.php::it stores messages more severe than the minimum level" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="2" time="0.014604"/>
+      <testcase name="it logs to the database" file="tests/DatabaseLoggingTest.php::it logs to the database" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.011643"/>
+      <testcase name="it logs to the correct connection" file="tests/DatabaseLoggingTest.php::it logs to the correct connection" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.011539"/>
+      <testcase name="it casts logged_at to an immutable datetime" file="tests/DatabaseLoggingTest.php::it casts logged_at to an immutable datetime" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.011704"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

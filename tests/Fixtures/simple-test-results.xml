@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="/Users/deanhowe/PLANNR/VALET/VHOSTS/markdown/phpunit.xml" tests="3" assertions="5" errors="0" failures="0" skipped="0" time="0.325095">
+    <testsuite name="Unit" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.006791">
+      <testsuite name="Tests\Unit\ExampleTest" file="tests/Unit/ExampleTest.php" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.006791">
+        <testcase name="that true is true" file="tests/Unit/ExampleTest.php::that true is true" class="Tests\Unit\ExampleTest" classname="Tests.Unit.ExampleTest" assertions="1" time="0.006791"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Feature" tests="2" assertions="4" errors="0" failures="0" skipped="0" time="0.318303">
+      <testsuite name="Tests\Feature\ExampleTest" file="tests/Feature/ExampleTest.php" tests="2" assertions="4" errors="0" failures="0" skipped="0" time="0.318303">
+        <testcase name="it returns a successful response" file="tests/Feature/ExampleTest.php::it returns a successful response" class="Tests\Feature\ExampleTest" classname="Tests.Feature.ExampleTest" assertions="1" time="0.272060"/>
+        <testcase name="it routes to the login page" file="tests/Feature/ExampleTest.php::it routes to the login page" class="Tests\Feature\ExampleTest" classname="Tests.Feature.ExampleTest" assertions="3" time="0.046243"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

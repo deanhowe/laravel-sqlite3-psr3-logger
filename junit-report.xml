@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="17" assertions="17" errors="2" failures="6" skipped="0" time="0.766140">
+    <testsuite name="Tests\SimpleLogTest" file="tests/SimpleLogTest.php" tests="1" assertions="1" errors="1" failures="0" skipped="0" time="0.245061">
+      <testcase name="it can log a simple message with a custom channel" file="tests/SimpleLogTest.php::it can log a simple message with a custom channel" class="Tests\SimpleLogTest" classname="Tests.SimpleLogTest" assertions="1" time="0.245061">
+        <error type="Illuminate\Database\QueryException">it can log a simple message with a custom channelIlluminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: log_messages (Connection: testing, SQL: select exists(select * from "log_messages" where ("level_name" = INFO and "message" = Simple test message 68bddb39cde73)) as "exists")
+at vendor/laravel/framework/src/Illuminate/Database/Connection.php:407
+at vendor/laravel/framework/src/Illuminate/Database/Connection.php:812
+at vendor/laravel/framework/src/Illuminate/Database/Connection.php:779
+at vendor/laravel/framework/src/Illuminate/Database/Connection.php:398
+at vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:3477
+at vendor/laravel/framework/src/Illuminate/Testing/Constraints/HasInDatabase.php:56
+at vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithDatabase.php:36
+at tests/SimpleLogTest.php:22
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: log_messages
+
+at vendor/laravel/framework/src/Illuminate/Database/Connection.php:407
+at vendor/laravel/framework/src/Illuminate/Database/Connection.php:812
+at vendor/laravel/framework/src/Illuminate/Database/Connection.php:779
+at vendor/laravel/framework/src/Illuminate/Database/Connection.php:398
+at vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:3477
+at vendor/laravel/framework/src/Illuminate/Testing/Constraints/HasInDatabase.php:56
+at vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithDatabase.php:36
+at tests/SimpleLogTest.php:22</error>
+      </testcase>
+    </testsuite>
+    <testsuite name="Tests\DatabaseLoggingTest" file="tests/DatabaseLoggingTest.php" tests="10" assertions="10" errors="1" failures="0" skipped="0" time="0.356224">
+      <testcase name="it prunes old logs" file="tests/DatabaseLoggingTest.php::it prunes old logs" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.132378"/>
+      <testcase name="it uses the default connection if no custom connection is set" file="tests/DatabaseLoggingTest.php::it uses the default connection if no custom connection is set" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.019685"/>
+      <testcase name="it casts logged_at to an immutable datetime" file="tests/DatabaseLoggingTest.php::it casts logged_at to an immutable datetime" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.033763"/>
+      <testcase name="it logs to the correct connection" file="tests/DatabaseLoggingTest.php::it logs to the correct connection" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="0" time="0.021080">
+        <error type="InvalidArgumentException">it logs to the correct connectionInvalidArgumentException: Database connection [custom] not configured.
+at vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php:227
+at vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php:191
+at vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php:103
+at vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithDatabase.php:267
+at vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithDatabase.php:37
+at tests/DatabaseLoggingTest.php:87</error>
+      </testcase>
+      <testcase name="it stores messages more severe than the minimum level" file="tests/DatabaseLoggingTest.php::it stores messages more severe than the minimum level" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="2" time="0.023463"/>
+      <testcase name="it stores the logs context" file="tests/DatabaseLoggingTest.php::it stores the logs context" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.021981"/>
+      <testcase name="it logs to the database" file="tests/DatabaseLoggingTest.php::it logs to the database" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.021164"/>
+      <testcase name="it doesnt prune new logs" file="tests/DatabaseLoggingTest.php::it doesnt prune new logs" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.023475"/>
+      <testcase name="it uses the custom connection if it is set" file="tests/DatabaseLoggingTest.php::it uses the custom connection if it is set" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.019943"/>
+      <testcase name="it correctly logs exceptions" file="tests/DatabaseLoggingTest.php::it correctly logs exceptions" class="Tests\DatabaseLoggingTest" classname="Tests.DatabaseLoggingTest" assertions="1" time="0.039292"/>
+    </testsuite>
+    <testsuite name="Tests\LogMessageApiTest" file="tests/LogMessageApiTest.php" tests="6" assertions="6" errors="0" failures="6" skipped="0" time="0.164855">
+      <testcase name="it filters log messages by level" file="tests/LogMessageApiTest.php::it filters log messages by level" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="1" time="0.054889">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">it filters log messages by levelExpected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:160
+at tests/LogMessageApiTest.php:68</failure>
+      </testcase>
+      <testcase name="it orders log messages by specified field" file="tests/LogMessageApiTest.php::it orders log messages by specified field" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="1" time="0.023468">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">it orders log messages by specified fieldExpected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:160
+at tests/LogMessageApiTest.php:84</failure>
+      </testcase>
+      <testcase name="it returns a paginated list of log messages" file="tests/LogMessageApiTest.php::it returns a paginated list of log messages" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="1" time="0.021445">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">it returns a paginated list of log messagesExpected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:160
+at tests/LogMessageApiTest.php:41</failure>
+      </testcase>
+      <testcase name="it returns a specific log message" file="tests/LogMessageApiTest.php::it returns a specific log message" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="1" time="0.021215">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">it returns a specific log messageExpected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:160
+at tests/LogMessageApiTest.php:57</failure>
+      </testcase>
+      <testcase name="it searches log messages by content" file="tests/LogMessageApiTest.php::it searches log messages by content" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="1" time="0.021117">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">it searches log messages by contentExpected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:160
+at tests/LogMessageApiTest.php:76</failure>
+      </testcase>
+      <testcase name="it paginates log messages with custom per_page" file="tests/LogMessageApiTest.php::it paginates log messages with custom per_page" class="Tests\LogMessageApiTest" classname="Tests.LogMessageApiTest" assertions="1" time="0.022720">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">it paginates log messages with custom per_pageExpected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+at vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:160
+at tests/LogMessageApiTest.php:104</failure>
+      </testcase>
+    </testsuite>
+  </testsuite>
+</testsuites>
