@@ -9,10 +9,9 @@ class TestCase extends Orchestra
 {
     protected function setUp(): void
     {
-        sleep(0.2);
         parent::setUp();
 
-        //$this->setUpDatabase();
+        $this->setUpDatabase();
     }
 
     protected function getPackageProviders($app)
@@ -26,10 +25,18 @@ class TestCase extends Orchestra
     public function getEnvironmentSetUp($app)
     {
         config()->set('database.default', 'testing');
-        config()->set('database.connections.testing', [
+        $connection = [
             'driver' => 'sqlite',
             'database' => ':memory:',
-        ]);
+        ];
+        config()->set('database.connections.testing', $connection);
+        config()->set('database.connections.custom', $connection);
+    }
+
+    protected function defineRoutes($router): void
+    {
+        // Exercise the package routes only inside Testbench's application.
+        require __DIR__ . '/../routes/api.php';
     }
 
     protected function setUpDatabase()

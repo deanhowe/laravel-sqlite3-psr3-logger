@@ -10,29 +10,20 @@
         }
     ],
     "require": {
-        "php": "^8.1|^8.2|^8.3|8.4",
+        "php": "^8.2",
         "ext-simplexml": "*",
-        "deanhowe/phpunit-d3-report": "*",
-        "nesbot/carbon": "^2.72|^3.0",
+        "laravel/framework": "^12.0",
+        "nesbot/carbon": "^3.0",
         "spatie/laravel-data": "^4.17",
         "spatie/laravel-package-tools": "^1.9.2"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.39",
-        "nunomaduro/collision": "^6.0|^7.0|^8.0",
-        "orchestra/testbench": "^7.0|^8.0|^9.0",
-        "pestphp/pest": "^1.21|^2.0|^3.0",
-        "pestphp/pest-plugin-laravel": "^1.1|^2.0|^3.0"
+        "nunomaduro/collision": "^8.0",
+        "orchestra/testbench": "^10.0",
+        "pestphp/pest": "^3.0",
+        "pestphp/pest-plugin-laravel": "^3.0"
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../../VHOSTS/phpunit-d3-report",
-            "options": {
-                "symlink": true
-            }
-        }
-    ],
     "autoload": {
         "psr-4": {
             "DeanHowe\\LaravelSqliteLogDb\\": "src"

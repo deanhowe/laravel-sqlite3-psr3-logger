@@ -9,21 +9,21 @@ use Illuminate\Database\Eloquent\Model;
 class LogMessage extends Model
 {
     use MassPrunable;
-    
+
     /**
      * The attributes that aren't mass assignable.
      *
      * @var array
      */
     protected $guarded = [];
-    
+
     /**
      * Indicates if the model should be timestamped.
      *
      * @var bool
      */
     public $timestamps = false;
-    
+
     /**
      * The attributes that should be cast.
      *
@@ -34,12 +34,12 @@ class LogMessage extends Model
         'extra' => AsArrayObject::class,
         'logged_at' => 'immutable_datetime',
     ];
-    
+
     public function getConnectionName(): string
     {
         return $this->connection ?: config('logging.channels.db.connection') ?: config('database.default');
     }
-    
+
     /**
      * Get the prunable model query.
      *

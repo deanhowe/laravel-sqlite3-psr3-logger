@@ -1,17 +1,17 @@
 
 # Laravel Database Logger
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/deanhowe/laravel-log-db.svg?style=flat-square)](https://packagist.org/packages/deanhowe/laravel-log-db)
-[![GitHub Tests Action Status](https://github.com/deanhowe/laravel-log-db/actions/workflows/run-tests.yml/badge.svg)](https://github.com/deanhowe/laravel-log-db/actions/workflows/run-tests.yml)
-[![GitHub Code Style Action Status](https://github.com/deanhowe/laravel-log-db/actions/workflows/php-cs-fixer.yml/badge.svg)](https://github.com/deanhowe/laravel-log-db/actions/workflows/php-cs-fixer.yml)
-[![Total Downloads](https://img.shields.io/packagist/dt/deanhowe/laravel-log-db.svg?style=flat-square)](https://packagist.org/packages/deanhowe/laravel-log-db)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/deanhowe/laravel-sqlite3-psr3-logger.svg?style=flat-square)](https://packagist.org/packages/deanhowe/laravel-sqlite3-psr3-logger)
+[![GitHub Tests Action Status](https://github.com/deanhowe/laravel-sqlite3-psr3-logger/actions/workflows/run-tests.yml/badge.svg)](https://github.com/deanhowe/laravel-sqlite3-psr3-logger/actions/workflows/run-tests.yml)
+[![GitHub Code Style Action Status](https://github.com/deanhowe/laravel-sqlite3-psr3-logger/actions/workflows/php-cs-fixer.yml/badge.svg)](https://github.com/deanhowe/laravel-sqlite3-psr3-logger/actions/workflows/php-cs-fixer.yml)
+[![Total Downloads](https://img.shields.io/packagist/dt/deanhowe/laravel-sqlite3-psr3-logger.svg?style=flat-square)](https://packagist.org/packages/deanhowe/laravel-sqlite3-psr3-logger)
 
 This package provides:
 
 1. A custom log driver for storing Laravel log messages in the database
 2. A PHPUnit extension for storing test results in the database
 
-Compatible with Laravel 9, 10, 11 and 12.
+This release requires Laravel 12 and PHP 8.2 or newer. For SQLite logging, enable the PDO SQLite extension.
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -24,7 +24,7 @@ Log::channel('db')->info('Your message');
 Install the package via Composer:
 
 ```bash
-composer require deanhowe/laravel-sqlite-log-db
+composer require deanhowe/laravel-sqlite3-psr3-logger
 ```
 
 Publish and run the migrations:
@@ -107,7 +107,7 @@ $schedule->command('model:prune', [
 
 ## API Endpoints
 
-This package provides API endpoints for viewing log messages and test results:
+The test application loads the log routes explicitly. Installing the package leaves these routes disabled. Log messages can contain sensitive application data.
 
 ### Log Messages API
 

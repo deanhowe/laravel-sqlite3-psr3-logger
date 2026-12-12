@@ -19,9 +19,9 @@ class SqliteLogServiceProvider extends PackageServiceProvider
         $package
             ->name('laravel-log-db')
             ->hasMigration('create_laravel_log_table');
-            //->hasMigration('create_test_logger_tables')
-            //->hasRoutes('api')
-            //->hasCommand(StoreTestResultsCommand::class);
+        //->hasMigration('create_test_logger_tables')
+        //->hasRoutes('api')
+        //->hasCommand(StoreTestResultsCommand::class);
     }
 
     public function packageBooted()
